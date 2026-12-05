@@ -1,6 +1,6 @@
 import 'package:emi_cal/core/theme/app_colors.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/info_panel.dart';
-import 'package:emi_cal/features/emi_calculator/presentation/widgets/credit_samadhaan_logo.dart';
+import 'package:emi_cal/features/emi_calculator/presentation/widgets/app_logo.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CalculatorHeader extends StatelessWidget {
@@ -62,7 +62,7 @@ class _Brand extends StatelessWidget {
     return const Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        CreditSamadhaanLogo(),
+        AppLogo(),
         SizedBox(width: 8),
         Flexible(
           child: Column(
@@ -70,11 +70,11 @@ class _Brand extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Credit Samadhaan',
+                'EMI Calculator',
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
               ),
               Text(
-                'Loan EMI Calculator · Plan your loan with confidence',
+                'Plan your loan with confidence',
                 style: TextStyle(fontSize: 9, color: AppColors.muted),
               ),
             ],

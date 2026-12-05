@@ -1,12 +1,14 @@
-# Credit Samadhaan – Loan EMI Calculator
+# Loan EMI Calculator
 
-A Flutter loan EMI calculator converted from the Figma Make design. It calculates monthly EMI, total interest and total repayment, and shows a principal-vs-interest donut chart and a month-by-month amortization schedule. It runs on Android, iOS, tablets, desktop and web.
+A cross-platform Loan EMI Calculator built with Flutter. It calculates the monthly EMI, total interest and total repayment for a loan, and presents the result as a principal-versus-interest breakdown and a month-by-month amortization schedule.
+
+The application is built with BLoC state management, an MVVM-style presentation layer and clean architecture. It runs on Android, iOS, tablets, desktop browsers and the web, and is covered by unit and widget tests.
 
 ## Features
 
 - Loan amount, annual interest rate and tenure inputs (tenure in years or months)
 - Sliders kept in sync with the text fields, plus quick presets (Home, Personal, Car, Custom)
-- Validation on blur and on calculate, with messages that match the design
+- Validation on blur and on calculate, with a clear message for each invalid field
 - EMI, total interest and total payment; zero-interest loans handled explicitly
 - Animated principal vs interest donut chart
 - Amortization table (first 360 months), plus How EMI Works, Credit Assistance and Consult an Expert panels
@@ -71,7 +73,7 @@ test/
 | medium  | 720–1023 px | Form and summary side by side once calculated, 24 px padding |
 | expanded| ≥ 1024 px | Same as medium, 32 px padding, content capped at 912 px |
 
-The form is capped at 512 px before a result exists, as in the design.
+Before a result exists, the form is capped at 512 px wide and centred.
 
 ## Dependencies
 
@@ -79,7 +81,7 @@ The form is capped at 512 px before a result exists, as in the design.
 |----------------|-----------------------------------------|
 | flutter_bloc   | BLoC state management                   |
 | equatable      | Value equality for states and models    |
-| google_fonts   | Inter typeface from the design          |
+| google_fonts   | Inter typeface                          |
 | material_ui    | Material library used by this project   |
 | bloc_test (dev)| BLoC unit tests                         |
 
@@ -111,6 +113,6 @@ The test suite covers:
 
 ## Design decisions
 
-- **Figma preview tooling was not carried over.** The source included a viewport switcher, an error-state page and a component sheet. These are design review aids, not calculator features, so they are not in the app. The header and footer links that opened them are removed.
-- **Tenure label** reads "years" or "months" to match the unit toggle. The design's combined label was dropped.
-- **No loading state.** The calculation is synchronous and finishes within the frame, so a spinner would only flash.
+- **Development-only preview utilities are excluded.** Viewport switching, an error-state view and a component sheet are not part of the calculator and are not included in the application.
+- **Tenure label** reads "years" or "months" to match the unit toggle, rather than a combined label.
+- **No loading state.** The calculation is synchronous and completes within a single frame, so a loading indicator would not be visible.

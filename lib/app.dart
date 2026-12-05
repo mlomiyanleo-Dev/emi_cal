@@ -8,7 +8,7 @@ class EmiCalculatorApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Credit Samadhaan Loan EMI Calculator',
+      title: 'Loan EMI Calculator',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       home: const EmiCalculatorScreen(),

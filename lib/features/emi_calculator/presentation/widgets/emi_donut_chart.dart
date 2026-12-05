@@ -66,7 +66,7 @@ class EmiDonutChart extends StatelessWidget {
 class _DonutPainter extends CustomPainter {
   const _DonutPainter({required this.principalFraction});
 
-  /// Proportions taken from the 144-unit design grid.
+  /// Proportions on a 144-unit reference grid.
   static const double _strokeRatio = 23 / 144;
   static const double _radiusRatio = 59 / 144;
 

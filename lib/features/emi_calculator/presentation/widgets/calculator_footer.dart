@@ -34,7 +34,7 @@ class CalculatorFooter extends StatelessWidget {
                 child: Text(InfoPanel.howEmiWorks.title),
               ),
               Text(
-                '© ${DateTime.now().year} Credit Samadhaan. All rights reserved.',
+                '© ${DateTime.now().year} All rights reserved.',
                 style: const TextStyle(fontSize: 10, color: AppColors.muted),
               ),
             ],

@@ -25,7 +25,7 @@ class DisclaimerBanner extends StatelessWidget {
           Expanded(
             child: Text(
               'Please note: EMI is an estimate. Actual amounts may vary based on lender terms, '
-              'fees and charges. Credit Samadhaan provides loan advisory and debt resolution services.',
+              'fees and charges.',
               style: TextStyle(
                 fontSize: 11,
                 height: 1.4,
