@@ -1,11 +1,11 @@
 {
-    "name": "emi_cal",
-    "short_name": "emi_cal",
+    "name": "Credit Samadhaan EMI Calculator",
+    "short_name": "EMI Calculator",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#F6F8FB",
+    "theme_color": "#0B2A5B",
+    "description": "Calculate your monthly EMI, total interest and repayment breakdown.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
