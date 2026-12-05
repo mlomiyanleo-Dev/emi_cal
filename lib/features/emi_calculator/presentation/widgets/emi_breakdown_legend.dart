@@ -64,23 +64,26 @@ class _LegendItem extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 6),
-              Text(
-                label,
-                style: const TextStyle(fontSize: 11, color: AppColors.muted),
+              Flexible(
+                child: Text(
+                  label,
+                  style: const TextStyle(fontSize: 11, color: AppColors.muted),
+                ),
               ),
             ],
           ),
           Padding(
             padding: const EdgeInsets.only(left: 14),
-            child: Row(
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
               children: [
-                Expanded(
-                  child: Text(
-                    formatRupees(amount),
-                    style: const TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
+                Text(
+                  formatRupees(amount),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
                 Text(
