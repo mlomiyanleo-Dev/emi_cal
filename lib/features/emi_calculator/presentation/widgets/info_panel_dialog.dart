@@ -1,3 +1,4 @@
+import 'package:emi_cal/core/localization/app_strings.dart';
 import 'package:emi_cal/core/theme/app_colors.dart';
 import 'package:emi_cal/features/emi_calculator/domain/emi_breakdown.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/info_panel.dart';
@@ -32,14 +33,14 @@ class InfoPanelDialog extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                panel.title,
+                context.strings.t(panel.titleKey),
                 style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               const SizedBox(height: 12),
-              _content(),
+              _content(context),
               const SizedBox(height: 16),
               Align(
                 alignment: Alignment.centerRight,
@@ -53,7 +54,7 @@ class InfoPanelDialog extends StatelessWidget {
                     ),
                   ),
                   onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('Close'),
+                  child: Text(context.strings.t('actions.close')),
                 ),
               ),
             ],
@@ -63,18 +64,18 @@ class InfoPanelDialog extends StatelessWidget {
     );
   }
 
-  Widget _content() {
-    final body = panel.body;
-    if (body != null) {
+  Widget _content(BuildContext context) {
+    final bodyKey = panel.bodyKey;
+    if (bodyKey != null) {
       return Text(
-        body,
+        context.strings.t(bodyKey),
         style: const TextStyle(fontSize: 14, color: AppColors.muted),
       );
     }
     final result = breakdown;
     if (result == null) {
-      return const Text(
-        'Calculate your EMI to see the monthly repayment schedule.',
+      return Text(
+        context.strings.t('amortization.placeholder'),
         style: TextStyle(fontSize: 14, color: AppColors.muted),
       );
     }

@@ -1,8 +1,10 @@
 import 'package:emi_cal/core/formatting/number_formatting.dart';
 import 'package:emi_cal/features/emi_calculator/data/loan_preset_repository.dart';
+import 'package:emi_cal/features/emi_calculator/domain/calculation_failure.dart';
 import 'package:emi_cal/features/emi_calculator/domain/emi_calculator.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_field.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_form_input.dart';
+import 'package:emi_cal/features/emi_calculator/domain/loan_input_error.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_input_validator.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/bloc/emi_event.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/bloc/emi_state.dart';
@@ -94,9 +96,14 @@ class EmiBloc extends Bloc<EmiEvent, EmiState> {
     try {
       final breakdown = calculator.calculate(request);
       emit(state.copyWith(breakdown: breakdown, fieldErrors: const {}));
-    } on LoanCalculationException catch (error) {
+    } on LoanCalculationException {
+      // The exception message is for developers only; the UI shows a
+      // localized message for this failure code.
       emit(
-        state.copyWith(calculationError: error.message, fieldErrors: const {}),
+        state.copyWith(
+          calculationFailure: CalculationFailure.valuesTooLarge,
+          fieldErrors: const {},
+        ),
       );
     }
   }
@@ -107,26 +114,26 @@ class EmiBloc extends Bloc<EmiEvent, EmiState> {
 
   /// While typing, an error is refreshed only if it is already visible, so a
   /// field does not complain before the user has left it.
-  Map<LoanField, String> _errorsAfterEdit(
+  Map<LoanField, LoanInputError> _errorsAfterEdit(
     LoanField field,
     LoanFormInput input,
   ) {
     return _errorsFor(field, input, showIfInvalid: false);
   }
 
-  Map<LoanField, String> _errorsAfterBlur(
+  Map<LoanField, LoanInputError> _errorsAfterBlur(
     LoanField field,
     LoanFormInput input,
   ) {
     return _errorsFor(field, input, showIfInvalid: true);
   }
 
-  Map<LoanField, String> _errorsFor(
+  Map<LoanField, LoanInputError> _errorsFor(
     LoanField field,
     LoanFormInput input, {
     required bool showIfInvalid,
   }) {
-    final errors = Map<LoanField, String>.of(state.fieldErrors);
+    final errors = Map<LoanField, LoanInputError>.of(state.fieldErrors);
     final error = validator.errorFor(field, input);
     if (error == null) {
       errors.remove(field);

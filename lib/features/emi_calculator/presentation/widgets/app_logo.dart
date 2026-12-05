@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:emi_cal/core/localization/app_strings.dart';
 
 /// The app logo, shown at its original proportions.
 class AppLogo extends StatelessWidget {
@@ -14,7 +15,7 @@ class AppLogo extends StatelessWidget {
       height: size,
       fit: BoxFit.contain,
       filterQuality: FilterQuality.high,
-      semanticLabel: 'App logo',
+      semanticLabel: context.strings.t('semantics.app_logo'),
     );
   }
 }

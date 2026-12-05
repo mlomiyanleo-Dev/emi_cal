@@ -3,6 +3,7 @@ import 'package:emi_cal/core/theme/app_colors.dart';
 import 'package:emi_cal/features/emi_calculator/domain/amortization_schedule.dart';
 import 'package:emi_cal/features/emi_calculator/domain/emi_breakdown.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:emi_cal/core/localization/app_strings.dart';
 
 class AmortizationTable extends StatelessWidget {
   const AmortizationTable({super.key, required this.breakdown});
@@ -13,6 +14,7 @@ class AmortizationTable extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = context.strings;
     final rows = buildAmortizationSchedule(breakdown, limit: maxRows);
     final isTruncated = breakdown.tenureMonths > maxRows;
 
@@ -20,8 +22,13 @@ class AmortizationTable extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const _TableRow(
-          cells: ['Month', 'Principal', 'Interest', 'Balance'],
+        _TableRow(
+          cells: [
+            strings.t('amortization.month'),
+            strings.t('amortization.principal'),
+            strings.t('amortization.interest'),
+            strings.t('amortization.balance'),
+          ],
           isHeader: true,
         ),
         ConstrainedBox(
@@ -46,7 +53,7 @@ class AmortizationTable extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-              'Showing the first $maxRows months.',
+              strings.t('amortization.truncated', {'months': '$maxRows'}),
               style: const TextStyle(fontSize: 12, color: AppColors.muted),
             ),
           ),

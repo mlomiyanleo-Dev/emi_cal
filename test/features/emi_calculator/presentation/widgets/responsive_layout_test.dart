@@ -1,6 +1,7 @@
-import 'package:emi_cal/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../../support/test_app.dart';
 
 /// Viewports from the responsive audit brief, in portrait orientation.
 const _viewports = <String, Size>{
@@ -27,7 +28,7 @@ Future<void> _pumpApp(
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
   addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-  await tester.pumpWidget(const EmiCalculatorApp());
+  await tester.pumpWidget(testApp());
   await tester.pumpAndSettle();
 }
 

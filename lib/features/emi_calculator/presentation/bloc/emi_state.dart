@@ -1,6 +1,8 @@
+import 'package:emi_cal/features/emi_calculator/domain/calculation_failure.dart';
 import 'package:emi_cal/features/emi_calculator/domain/emi_breakdown.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_field.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_form_input.dart';
+import 'package:emi_cal/features/emi_calculator/domain/loan_input_error.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_preset.dart';
 import 'package:equatable/equatable.dart';
 
@@ -11,7 +13,7 @@ class EmiState extends Equatable {
     required this.input,
     this.fieldErrors = const {},
     this.breakdown,
-    this.calculationError,
+    this.calculationFailure,
   });
 
   factory EmiState.initial(List<LoanPreset> presets) {
@@ -25,19 +27,19 @@ class EmiState extends Equatable {
   final List<LoanPreset> presets;
   final LoanPreset selectedPreset;
   final LoanFormInput input;
-  final Map<LoanField, String> fieldErrors;
+  final Map<LoanField, LoanInputError> fieldErrors;
   final EmiBreakdown? breakdown;
-  final String? calculationError;
+  final CalculationFailure? calculationFailure;
 
   /// Results are not carried over: [copyWith] clears [breakdown] and
-  /// [calculationError] unless they are passed explicitly, because any
+  /// [calculationFailure] unless they are passed explicitly, because any
   /// change to the form makes the previous result stale.
   EmiState copyWith({
     LoanFormInput? input,
     LoanPreset? selectedPreset,
-    Map<LoanField, String>? fieldErrors,
+    Map<LoanField, LoanInputError>? fieldErrors,
     EmiBreakdown? breakdown,
-    String? calculationError,
+    CalculationFailure? calculationFailure,
   }) {
     return EmiState(
       presets: presets,
@@ -45,18 +47,18 @@ class EmiState extends Equatable {
       input: input ?? this.input,
       fieldErrors: fieldErrors ?? this.fieldErrors,
       breakdown: breakdown,
-      calculationError: calculationError,
+      calculationFailure: calculationFailure,
     );
   }
 
-  EmiState withFieldErrors(Map<LoanField, String> errors) {
+  EmiState withFieldErrors(Map<LoanField, LoanInputError> errors) {
     return EmiState(
       presets: presets,
       selectedPreset: selectedPreset,
       input: input,
       fieldErrors: errors,
       breakdown: breakdown,
-      calculationError: calculationError,
+      calculationFailure: calculationFailure,
     );
   }
 
@@ -67,6 +69,6 @@ class EmiState extends Equatable {
     input,
     fieldErrors,
     breakdown,
-    calculationError,
+    calculationFailure,
   ];
 }

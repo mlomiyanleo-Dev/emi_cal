@@ -12,6 +12,7 @@ import 'package:emi_cal/features/emi_calculator/presentation/widgets/loan_detail
 import 'package:emi_cal/features/emi_calculator/presentation/widgets/repayment_summary_card.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:emi_cal/core/localization/app_strings.dart';
 
 class EmiCalculatorScreen extends StatelessWidget {
   const EmiCalculatorScreen({super.key});
@@ -99,30 +100,31 @@ class _PageTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    final strings = context.strings;
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'FINANCIAL TOOLS  ›  LOAN EMI CALCULATOR',
-          style: TextStyle(
-            fontSize: 10,
+          strings.t('page.breadcrumb'),
+          style: const TextStyle(
+            fontSize: 11,
             letterSpacing: 0.8,
             color: AppColors.muted,
           ),
         ),
-        SizedBox(height: 8),
+        const SizedBox(height: 8),
         Text(
-          'Loan EMI Calculator',
-          style: TextStyle(
+          strings.t('page.title'),
+          style: const TextStyle(
             fontSize: 23,
             fontWeight: FontWeight.w700,
             height: 1.2,
           ),
         ),
-        SizedBox(height: 4),
+        const SizedBox(height: 4),
         Text(
-          'Calculate your monthly EMI, total interest, and complete repayment breakdown in seconds.',
-          style: TextStyle(fontSize: 12, color: AppColors.muted),
+          strings.t('page.subtitle'),
+          style: const TextStyle(fontSize: 12, color: AppColors.muted),
         ),
       ],
     );

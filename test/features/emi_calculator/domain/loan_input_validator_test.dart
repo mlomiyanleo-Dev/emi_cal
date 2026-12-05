@@ -1,5 +1,6 @@
 import 'package:emi_cal/features/emi_calculator/domain/loan_field.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_form_input.dart';
+import 'package:emi_cal/features/emi_calculator/domain/loan_input_error.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_input_validator.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -12,9 +13,9 @@ void main() {
 
       expect(validation.request, isNull);
       expect(validation.errors, {
-        LoanField.amount: 'Enter a loan amount',
-        LoanField.interestRate: 'Enter an interest rate',
-        LoanField.tenure: 'Enter a loan tenure',
+        LoanField.amount: LoanInputError.amountRequired,
+        LoanField.interestRate: LoanInputError.rateRequired,
+        LoanField.tenure: LoanInputError.tenureRequired,
       });
     });
 
@@ -24,7 +25,7 @@ void main() {
           LoanField.amount,
           const LoanFormInput(amountText: '0'),
         ),
-        'Loan amount must be greater than 0',
+        LoanInputError.amountNotPositive,
       );
     });
 
@@ -41,7 +42,7 @@ void main() {
           LoanField.interestRate,
           const LoanFormInput(interestRateText: '-1'),
         ),
-        'Interest rate cannot be negative',
+        LoanInputError.rateNegative,
       );
     });
 
@@ -51,7 +52,7 @@ void main() {
           LoanField.tenure,
           const LoanFormInput(tenureText: '0'),
         ),
-        'Loan tenure must be greater than 0',
+        LoanInputError.tenureNotPositive,
       );
     });
 
@@ -71,14 +72,14 @@ void main() {
           LoanField.tenure,
           const LoanFormInput(tenureText: '1.1'),
         ),
-        'Tenure must be a whole number of months',
+        LoanInputError.tenureNotWholeMonths,
       );
       expect(
         validator.errorFor(
           LoanField.tenure,
           const LoanFormInput(tenureText: '1.5', tenureUnit: TenureUnit.months),
         ),
-        'Tenure must be a whole number of months',
+        LoanInputError.tenureNotWholeMonths,
       );
     });
 
@@ -100,7 +101,14 @@ void main() {
 
   group('LoanInputValidator limits and edge cases', () {
     final cases =
-        <({String name, LoanFormInput input, LoanField field, String? error})>[
+        <
+          ({
+            String name,
+            LoanFormInput input,
+            LoanField field,
+            LoanInputError? error,
+          })
+        >[
           (
             name: 'amount exactly at the limit',
             input: LoanFormInput(
@@ -119,7 +127,7 @@ void main() {
               tenureText: '5',
             ),
             field: LoanField.amount,
-            error: 'Loan amount cannot exceed ₹10,00,00,00,00,000',
+            error: LoanInputError.amountTooLarge,
           ),
           (
             name: 'amount with trailing decimals',
@@ -139,7 +147,7 @@ void main() {
               tenureText: '5',
             ),
             field: LoanField.amount,
-            error: 'Enter a valid number',
+            error: LoanInputError.invalidNumber,
           ),
           (
             name: 'amount with a decimal and no digits before it',
@@ -169,7 +177,7 @@ void main() {
               tenureText: '5',
             ),
             field: LoanField.interestRate,
-            error: 'Interest rate cannot exceed 100%',
+            error: LoanInputError.rateTooHigh,
           ),
           (
             name: 'zero rate is allowed',
@@ -189,7 +197,7 @@ void main() {
               tenureText: '5',
             ),
             field: LoanField.interestRate,
-            error: 'Enter a valid number',
+            error: LoanInputError.invalidNumber,
           ),
           (
             name: 'years at the limit',
@@ -209,7 +217,7 @@ void main() {
               tenureText: '50.1',
             ),
             field: LoanField.tenure,
-            error: 'Loan tenure cannot exceed 50 years',
+            error: LoanInputError.tenureTooLong,
           ),
           (
             name: 'months at the limit',
@@ -231,7 +239,7 @@ void main() {
               tenureUnit: TenureUnit.months,
             ),
             field: LoanField.tenure,
-            error: 'Loan tenure cannot exceed 600 months',
+            error: LoanInputError.tenureTooLong,
           ),
           (
             name: 'tenure that overflows when converted to months',
@@ -241,7 +249,7 @@ void main() {
               tenureText: '17976931348623157${'0' * 291}',
             ),
             field: LoanField.tenure,
-            error: 'Loan tenure cannot exceed 50 years',
+            error: LoanInputError.tenureTooLong,
           ),
           (
             name: 'tenure of a single month',

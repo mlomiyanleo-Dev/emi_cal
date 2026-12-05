@@ -1,6 +1,7 @@
 import 'package:emi_cal/core/theme/app_colors.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_field.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:emi_cal/core/localization/app_strings.dart';
 
 class TenureUnitToggle extends StatelessWidget {
   const TenureUnitToggle({
@@ -26,7 +27,9 @@ class TenureUnitToggle extends StatelessWidget {
         children: [
           for (final unit in TenureUnit.values)
             _Segment(
-              label: unit == TenureUnit.years ? 'Years' : 'Months',
+              label: context.strings.t(
+                unit == TenureUnit.years ? 'units.years' : 'units.months',
+              ),
               isSelected: unit == selected,
               onTap: () => onSelected(unit),
             ),
@@ -73,7 +76,7 @@ class _Segment extends StatelessWidget {
           child: Text(
             label,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 12,
               color: isSelected ? AppColors.ink : AppColors.muted,
             ),
           ),

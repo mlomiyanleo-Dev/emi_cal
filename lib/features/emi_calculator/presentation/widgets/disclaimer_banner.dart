@@ -1,3 +1,4 @@
+import 'package:emi_cal/core/localization/app_strings.dart';
 import 'package:emi_cal/core/theme/app_colors.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,7 +14,7 @@ class DisclaimerBanner extends StatelessWidget {
         borderRadius: BorderRadius.circular(8),
         border: Border.all(color: AppColors.noticeBorder),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
@@ -24,8 +25,7 @@ class DisclaimerBanner extends StatelessWidget {
           SizedBox(width: 8),
           Expanded(
             child: Text(
-              'Please note: EMI is an estimate. Actual amounts may vary based on lender terms, '
-              'fees and charges.',
+              context.strings.t('disclaimer.text'),
               style: TextStyle(
                 fontSize: 11,
                 height: 1.4,

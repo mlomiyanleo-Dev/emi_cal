@@ -1,0 +1,129 @@
+{
+  "app": {
+    "title": "ऋण EMI कैलकुलेटर"
+  },
+  "brand": {
+    "title": "EMI कैलकुलेटर",
+    "subtitle": "भरोसे के साथ अपने ऋण की योजना बनाएं",
+    "language": "भाषा"
+  },
+  "nav": {
+    "emi_calculator": "EMI कैलकुलेटर"
+  },
+  "page": {
+    "breadcrumb": "वित्तीय उपकरण  ›  ऋण EMI कैलकुलेटर",
+    "title": "ऋण EMI कैलकुलेटर",
+    "subtitle": "कुछ ही सेकंड में अपनी मासिक EMI, कुल ब्याज और पूरे भुगतान का विवरण जानें।"
+  },
+  "presets": {
+    "home": "होम ऋण",
+    "personal": "पर्सनल ऋण",
+    "car": "कार ऋण",
+    "custom": "कस्टम ऋण"
+  },
+  "card": {
+    "title": "ऋण विवरण",
+    "subtitle": "अपनी ऋण शर्तों को अनुकूलित करें",
+    "loan_type_tabs": "ऋण प्रकार के त्वरित टैब"
+  },
+  "fields": {
+    "amount": {
+      "label": "ऋण राशि (₹)",
+      "placeholder": "जैसे 10,00,000",
+      "range_hint": "न्यूनतम ₹50,000 - अधिकतम ₹10 करोड़",
+      "mark_5l": "5 लाख",
+      "mark_20l": "20 लाख",
+      "mark_50l": "50 लाख",
+      "mark_1cr": "1 करोड़"
+    },
+    "rate": {
+      "label": "वार्षिक ब्याज दर (%)",
+      "placeholder": "जैसे 9",
+      "range_hint": "वर्तमान बाज़ार औसत: 8.5% - 11.5%"
+    },
+    "tenure": {
+      "years_label": "ऋण अवधि (वर्ष)",
+      "months_label": "ऋण अवधि (महीने)",
+      "placeholder": "जैसे 5",
+      "mark_max_years": "30 वर्ष",
+      "mark_max_months": "360 महीने"
+    },
+    "slider_semantics": "{label} स्लाइडर"
+  },
+  "units": {
+    "years": "वर्ष",
+    "months": "महीने"
+  },
+  "actions": {
+    "calculate": "EMI की गणना करें",
+    "reset": "रीसेट करें",
+    "close": "बंद करें"
+  },
+  "validation": {
+    "amount_required": "ऋण राशि दर्ज करें",
+    "amount_not_positive": "ऋण राशि 0 से अधिक होनी चाहिए",
+    "amount_too_large": "ऋण राशि {limit} से अधिक नहीं हो सकती",
+    "rate_required": "ब्याज दर दर्ज करें",
+    "rate_negative": "ब्याज दर ऋणात्मक नहीं हो सकती",
+    "rate_too_high": "ब्याज दर {limit}% से अधिक नहीं हो सकती",
+    "tenure_required": "ऋण अवधि दर्ज करें",
+    "tenure_not_positive": "ऋण अवधि 0 से अधिक होनी चाहिए",
+    "tenure_too_long_years": "ऋण अवधि {years} वर्ष से अधिक नहीं हो सकती",
+    "tenure_too_long_months": "ऋण अवधि {months} महीने से अधिक नहीं हो सकती",
+    "tenure_not_whole_months": "अवधि महीनों की पूर्ण संख्या होनी चाहिए",
+    "invalid_number": "मान्य संख्या दर्ज करें"
+  },
+  "calculation": {
+    "values_too_large": "ये मान गणना के लिए बहुत बड़े हैं।"
+  },
+  "summary": {
+    "placeholder_title": "आपके भुगतान का सारांश",
+    "placeholder_body": "ऋण राशि, ब्याज दर और अवधि दर्ज करें, फिर EMI की गणना करें चुनें ताकि मासिक EMI, कुल ब्याज और भुगतान का विवरण दिखे।",
+    "title": "भुगतान सारांश",
+    "based_on_rate": "{rate}% वार्षिक ब्याज के आधार पर गणना",
+    "total_principal": "कुल देय मूलधन",
+    "total_interest": "कुल देय ब्याज",
+    "chart_title": "भुगतान विवरण चार्ट",
+    "monthly_emi_label": "मासिक EMI",
+    "monthly_emi_caption": "प्रति माह अनुमानित किस्त",
+    "total_payment_row": "कुल भुगतान (मूलधन + ब्याज)",
+    "total_payment_centre": "कुल भुगतान",
+    "legend_principal": "मूलधन",
+    "legend_interest": "देय ब्याज",
+    "chart_semantics": "मूलधन {principal} प्रतिशत, ब्याज {interest} प्रतिशत"
+  },
+  "amortization": {
+    "month": "माह",
+    "principal": "मूलधन",
+    "interest": "ब्याज",
+    "balance": "शेष राशि",
+    "truncated": "पहले {months} माह दिखाए जा रहे हैं।",
+    "placeholder": "मासिक भुगतान अनुसूची देखने के लिए अपनी EMI की गणना करें।"
+  },
+  "info": {
+    "how_emi_works": {
+      "title": "EMI कैसे काम करता है",
+      "body": "समान मासिक किस्त (EMI) मूलधन और ब्याज को एक ही भुगतान में जोड़ती है। 0% ब्याज पर, ऋण राशि को महीनों की संख्या से भाग दें।"
+    },
+    "amortization": {
+      "title": "परिशोधन"
+    },
+    "credit_assistance": {
+      "title": "ऋण सहायता",
+      "body": "ऋण चुनने से पहले अनुमानित मासिक भुगतान, कुल ब्याज और ऋणदाता शुल्क की तुलना करें। यह कैलकुलेटर ऋण पात्रता का आकलन नहीं करता।"
+    },
+    "consult_expert": {
+      "title": "विशेषज्ञ से परामर्श लें",
+      "body": "इस कैलकुलेटर में विशेषज्ञ बुकिंग उपलब्ध नहीं है। किसी सलाहकार से चर्चा के लिए अपनी ऋण राशि, अनुमानित EMI और भुगतान अवधि सहेजें।"
+    }
+  },
+  "footer": {
+    "rights": "© {year} सर्वाधिकार सुरक्षित।"
+  },
+  "disclaimer": {
+    "text": "कृपया ध्यान दें: EMI एक अनुमान है। वास्तविक राशि ऋणदाता की शर्तों, शुल्क और प्रभारों के आधार पर भिन्न हो सकती है।"
+  },
+  "semantics": {
+    "app_logo": "ऐप लोगो"
+  }
+}

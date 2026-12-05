@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 abstract final class AppTheme {
-  static ThemeData light() {
+  /// Hindi uses Noto Sans Devanagari, which has the glyphs for Devanagari
+  /// script; other languages use Inter.
+  static ThemeData light({String languageCode = 'en'}) {
     final colorScheme = ColorScheme.light(
       primary: AppColors.teal,
       onPrimary: AppColors.card,
@@ -15,10 +17,15 @@ abstract final class AppTheme {
       onError: AppColors.card,
     );
     final base = ThemeData(useMaterial3: true, colorScheme: colorScheme);
+    final textTheme = languageCode == 'hi'
+        ? GoogleFonts.notoSansDevanagariTextTheme(base.textTheme)
+        : GoogleFonts.interTextTheme(base.textTheme);
     return base.copyWith(
       scaffoldBackgroundColor: AppColors.page,
-      textTheme: GoogleFonts.interTextTheme(base.textTheme)
-          .apply(bodyColor: AppColors.ink, displayColor: AppColors.ink),
+      textTheme: textTheme.apply(
+        bodyColor: AppColors.ink,
+        displayColor: AppColors.ink,
+      ),
     );
   }
 }

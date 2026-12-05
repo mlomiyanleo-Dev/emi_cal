@@ -2,17 +2,23 @@ import 'package:equatable/equatable.dart';
 
 class LoanPreset extends Equatable {
   const LoanPreset({
-    required this.label,
+    required this.labelKey,
     required this.principal,
     required this.annualRatePercent,
     required this.tenureYears,
   });
 
-  final String label;
+  /// Translation key for the preset name, e.g. `presets.home`.
+  final String labelKey;
   final double principal;
   final double annualRatePercent;
   final int tenureYears;
 
   @override
-  List<Object?> get props => [label, principal, annualRatePercent, tenureYears];
+  List<Object?> get props => [
+    labelKey,
+    principal,
+    annualRatePercent,
+    tenureYears,
+  ];
 }

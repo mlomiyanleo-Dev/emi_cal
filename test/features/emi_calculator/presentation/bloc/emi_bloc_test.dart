@@ -2,6 +2,7 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:emi_cal/features/emi_calculator/data/loan_preset_repository.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_field.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_form_input.dart';
+import 'package:emi_cal/features/emi_calculator/domain/loan_input_error.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/bloc/emi_bloc.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/bloc/emi_event.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/bloc/emi_state.dart';
@@ -95,7 +96,7 @@ void main() {
       },
       verify: (bloc) {
         expect(bloc.state.fieldErrors, {
-          LoanField.interestRate: 'Enter an interest rate',
+          LoanField.interestRate: LoanInputError.rateRequired,
         });
       },
     );
@@ -122,7 +123,7 @@ void main() {
         bloc.add(LoanPresetSelected(presets.loadPresets().first));
       },
       verify: (bloc) {
-        expect(bloc.state.selectedPreset.label, 'Home Loan');
+        expect(bloc.state.selectedPreset.labelKey, 'presets.home');
         expect(bloc.state.input.amountText, '25,00,000');
         expect(bloc.state.input.interestRateText, '8.5');
         expect(bloc.state.input.tenureText, '20');
@@ -156,10 +157,10 @@ void main() {
       },
       verify: (bloc) {
         expect(bloc.state.breakdown, isNull);
-        expect(bloc.state.calculationError, isNull);
+        expect(bloc.state.calculationFailure, isNull);
         expect(
           bloc.state.fieldErrors[LoanField.tenure],
-          'Loan tenure cannot exceed 600 months',
+          LoanInputError.tenureTooLong,
         );
       },
     );

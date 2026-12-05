@@ -1,7 +1,9 @@
 import 'package:emi_cal/core/formatting/number_formatting.dart';
+import 'package:emi_cal/core/localization/app_strings.dart';
 import 'package:emi_cal/core/theme/app_colors.dart';
 import 'package:emi_cal/core/theme/card_decoration.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_field.dart';
+import 'package:emi_cal/features/emi_calculator/presentation/error_messages.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/bloc/emi_event.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/bloc/emi_state.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/loan_field_presentation.dart';
@@ -43,8 +45,13 @@ class LoanDetailsCard extends StatelessWidget {
             _LoanFieldSection(field: field, state: state, onEvent: onEvent),
             const SizedBox(height: 14),
           ],
-          if (state.calculationError != null) ...[
-            _ErrorNotice(message: state.calculationError!),
+          if (state.calculationFailure != null) ...[
+            _ErrorNotice(
+              message: calculationFailureText(
+                context.strings,
+                state.calculationFailure!,
+              ),
+            ),
             const SizedBox(height: 12),
           ],
           _ActionRow(onEvent: onEvent),
@@ -59,25 +66,29 @@ class _CardHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    final strings = context.strings;
+    return Row(
       children: [
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Loan Details',
-                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                strings.t('card.title'),
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
-              SizedBox(height: 2),
+              const SizedBox(height: 2),
               Text(
-                'Customize your loan terms',
-                style: TextStyle(fontSize: 11, color: AppColors.muted),
+                strings.t('card.subtitle'),
+                style: const TextStyle(fontSize: 11, color: AppColors.muted),
               ),
             ],
           ),
         ),
-        Icon(Icons.tune, size: 16, color: AppColors.muted),
+        const Icon(Icons.tune, size: 16, color: AppColors.muted),
       ],
     );
   }
@@ -97,16 +108,20 @@ class _LoanFieldSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final input = state.input;
-    final error = state.fieldErrors[field];
-    final spec = LoanSliderSpec.forField(field, input.tenureUnit);
+    final strings = context.strings;
+    final errorCode = state.fieldErrors[field];
+    final error = errorCode == null
+        ? null
+        : loanInputErrorText(strings, errorCode, input.tenureUnit);
+    final spec = LoanSliderSpec.forField(field, input.tenureUnit, strings);
     final sliderValue = spec.clamp(
       parseNumber(input.textOf(field)) ?? spec.min,
     );
-    final label = field.label(input.tenureUnit);
+    final label = field.label(strings, input.tenureUnit);
 
     final inputField = LoanInputField(
       text: input.textOf(field),
-      placeholder: field.placeholder,
+      placeholder: field.placeholder(strings),
       prefixText: field.prefixText,
       suffixText: field.suffixText,
       hasError: error != null,
@@ -124,7 +139,7 @@ class _LoanFieldSection extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 4),
         if (field == LoanField.tenure)
@@ -149,7 +164,9 @@ class _LoanFieldSection extends StatelessWidget {
         LoanRangeSlider(
           spec: spec,
           value: sliderValue,
-          semanticsLabel: '$label slider',
+          semanticsLabel: strings.t('fields.slider_semantics', {
+            'label': label,
+          }),
           onChanged: (value) =>
               onEvent(LoanFieldChanged(field, spec.toText(value))),
         ),
@@ -195,6 +212,7 @@ class _ActionRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = context.strings;
     return Row(
       children: [
         Expanded(
@@ -212,12 +230,12 @@ class _ActionRow extends StatelessWidget {
               ),
             ),
             onPressed: () => onEvent(const CalculateEmiRequested()),
-            child: const FittedBox(
+            child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Calculate EMI'),
+                  Text(strings.t('actions.calculate')),
                   SizedBox(width: 8),
                   Icon(Icons.arrow_forward, size: 16),
                 ],
@@ -241,7 +259,7 @@ class _ActionRow extends StatelessWidget {
             ),
           ),
           onPressed: () => onEvent(const EmiFormReset()),
-          child: const Text('Reset'),
+          child: Text(strings.t('actions.reset')),
         ),
       ],
     );

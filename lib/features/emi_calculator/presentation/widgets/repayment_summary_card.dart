@@ -5,6 +5,7 @@ import 'package:emi_cal/features/emi_calculator/domain/emi_breakdown.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/widgets/emi_breakdown_legend.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/widgets/emi_donut_chart.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:emi_cal/core/localization/app_strings.dart';
 
 class RepaymentSummaryCard extends StatelessWidget {
   const RepaymentSummaryCard({super.key, required this.breakdown});
@@ -30,9 +31,12 @@ class RepaymentSummaryCard extends StatelessWidget {
               spacing: 8,
               runSpacing: 6,
               children: [
-                const Text(
-                  'Repayment Summary',
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
+                Text(
+                  context.strings.t('summary.title'),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
                 Container(
                   padding: const EdgeInsets.symmetric(
@@ -44,8 +48,10 @@ class RepaymentSummaryCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    'Calculated based on ${formatInputNumber(breakdown.annualRatePercent)}% p.a.',
-                    style: const TextStyle(fontSize: 10),
+                    context.strings.t('summary.based_on_rate', {
+                      'rate': formatInputNumber(breakdown.annualRatePercent),
+                    }),
+                    style: const TextStyle(fontSize: 11),
                   ),
                 ),
               ],
@@ -57,7 +63,7 @@ class RepaymentSummaryCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: _MetricTile(
-                    label: 'Total Principal Payable',
+                    label: context.strings.t('summary.total_principal'),
                     value: formatRupees(breakdown.principal),
                     percent: '${principalShare.toStringAsFixed(1)}%',
                     dotColor: AppColors.navy,
@@ -66,7 +72,7 @@ class RepaymentSummaryCard extends StatelessWidget {
                 const SizedBox(width: 8),
                 Expanded(
                   child: _MetricTile(
-                    label: 'Total Interest Payable',
+                    label: context.strings.t('summary.total_interest'),
                     value: formatRupees(breakdown.totalInterest),
                     percent: '${interestShare.toStringAsFixed(1)}%',
                     dotColor: AppColors.interest,
@@ -77,9 +83,9 @@ class RepaymentSummaryCard extends StatelessWidget {
             const SizedBox(height: 8),
             _TotalPaymentRow(total: breakdown.totalPayment),
             const SizedBox(height: 14),
-            const Text(
-              'Payment Breakdown Chart',
-              style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+            Text(
+              context.strings.t('summary.chart_title'),
+              style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
             ),
             const SizedBox(height: 10),
             Wrap(
@@ -134,10 +140,10 @@ class _MonthlyEmiBanner extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const Text(
-                      'MONTHLY EMI',
-                      style: TextStyle(
-                        fontSize: 9,
+                    Text(
+                      context.strings.t('summary.monthly_emi_label'),
+                      style: const TextStyle(
+                        fontSize: 10,
                         letterSpacing: 0.8,
                         color: AppColors.line,
                       ),
@@ -145,9 +151,9 @@ class _MonthlyEmiBanner extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 2),
-                const Text(
-                  'Estimated instalment per month',
-                  style: TextStyle(fontSize: 11, color: AppColors.line),
+                Text(
+                  context.strings.t('summary.monthly_emi_caption'),
+                  style: const TextStyle(fontSize: 11, color: AppColors.line),
                 ),
               ],
             ),
@@ -260,9 +266,9 @@ class _TotalPaymentRow extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         spacing: 8,
         children: [
-          const Text(
-            'Total Payment (Principal + Interest)',
-            style: TextStyle(fontSize: 11, color: AppColors.muted),
+          Text(
+            context.strings.t('summary.total_payment_row'),
+            style: const TextStyle(fontSize: 11, color: AppColors.muted),
           ),
           Text(
             formatRupees(total),

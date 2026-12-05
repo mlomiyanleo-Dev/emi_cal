@@ -1,6 +1,7 @@
-import 'package:emi_cal/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../../support/test_app.dart';
 
 const _mobile = Size(390, 844);
 const _tablet = Size(768, 1024);
@@ -11,7 +12,7 @@ Future<void> _pumpAt(WidgetTester tester, Size size) async {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
-  await tester.pumpWidget(const EmiCalculatorApp());
+  await tester.pumpWidget(testApp());
   await tester.pumpAndSettle();
 }
 

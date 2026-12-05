@@ -9,6 +9,7 @@ The application is built with BLoC state management, an MVVM-style presentation 
 - Loan amount, annual interest rate and tenure inputs (tenure in years or months)
 - Sliders kept in sync with the text fields, plus quick presets (Home, Personal, Car, Custom)
 - Validation on blur and on calculate, with a clear message for each invalid field
+- English and Hindi (हिन्दी), switchable from the header; the choice is saved and restored on the next visit
 - EMI, total interest and total payment; zero-interest loans handled explicitly
 - Animated principal vs interest donut chart
 - Amortization table (first 360 months), plus How EMI Works, Credit Assistance and Consult an Expert panels
@@ -32,7 +33,8 @@ Widgets (stateless)  ──events──▶  EmiBloc (ViewModel)  ──▶  Doma
 - **Presentation state** (`presentation/bloc`) is the BLoC. It takes raw form text and events, runs validation and calculation, and emits `EmiState`. It plays the MVVM ViewModel role. Widgets never compute values.
 - **Widgets** are stateless, except `LoanInputField`. That one owns a `TextEditingController` so presets, slider and reset can update the text. No `setState` is used anywhere.
 - **Dependency injection** is by constructor. `EmiBloc` takes an `EmiCalculator`, a `LoanInputValidator` and a `LoanPresetRepository`, all with defaults, so tests can substitute them.
-- **Errors**: validation failures become per-field messages in `EmiState.fieldErrors`. Values too large to represent throw `LoanCalculationException`, and the BLoC turns that into `calculationError`.
+- **Errors**: the domain reports failures as codes, not text. Validation returns a `LoanInputError` per field, stored in `EmiState.fieldErrors`. Values too large to represent throw `LoanCalculationException`, which the BLoC turns into a `CalculationFailure`. The presentation layer maps both codes to localized messages.
+- **Localization**: `LocaleCubit` holds the active language and persists it. `AppStringsDelegate` provides `AppStrings` through Flutter's `Localizations`, so changing the language rebuilds every screen without a restart. Calculations never depend on the language.
 
 ### Calculation
 
@@ -47,17 +49,25 @@ lib/
 ├── core/
 │   ├── formatting/               # number parsing, Indian digit grouping
 │   ├── layout/screen_layout.dart # width breakpoints
+│   ├── localization/             # locales, translation catalog, delegate, language cubit
 │   └── theme/                    # colours, theme, card decoration
 └── features/emi_calculator/
     ├── data/                     # LoanPresetRepository
-    ├── domain/                   # calculator, validator, schedule, models
+    ├── domain/                   # calculator, validator, schedule, models, error codes
     └── presentation/
         ├── bloc/                 # EmiBloc, EmiState, EmiEvent
         ├── emi_calculator_screen.dart
-        ├── info_panel.dart       # header/footer panel copy
+        ├── error_messages.dart   # error code → localized text
+        ├── info_panel.dart       # panel title and body keys
         └── widgets/              # one widget per file
+assets/
+└── translations/
+    ├── en.json                   # English strings (default, fallback for Hindi)
+    └── hi.json                   # Hindi strings; same keys as en.json
 test/
 ├── core/formatting/              # formatting and parsing
+├── core/localization/            # translation files, AppStrings, LocaleCubit
+├── support/                      # shared test app and fake preference store
 └── features/emi_calculator/
     ├── domain/                   # calculator, validator, schedule
     └── presentation/
@@ -75,6 +85,16 @@ Inputs are validated before calculation. Values above these limits are rejected 
 | Annual interest rate | 100% |
 | Loan tenure | 50 years (600 months) |
 
+## Languages
+
+All user-facing text comes from `assets/translations/en.json` and `hi.json`. Keys are nested in the JSON (for example `validation.amount_required`) and flattened when loaded. Widgets never contain UI copy.
+
+- **Default:** English. A returning visitor gets the language they last chose.
+- **Fallback:** a key missing from `hi.json` shows the English text. A key missing from both shows the key itself, and a test checks that both files have identical keys and placeholders.
+- **Numbers:** amounts keep Indian digit grouping (₹12,45,501) and Western digits in both languages, so figures stay the same in each language.
+- **Font:** Hindi uses Noto Sans Devanagari, loaded through `google_fonts`. Web browsers need network access to load it the first time.
+- **Adding a language:** add a JSON file with the same keys, add the locale to `AppLocales`, and add its native name.
+
 ## Responsive layout
 
 | Layout  | Width     | Behaviour                                         |
@@ -91,8 +111,9 @@ Before a result exists, the form is capped at 512 px wide and centred.
 |----------------|-----------------------------------------|
 | flutter_bloc   | BLoC state management                   |
 | equatable      | Value equality for states and models    |
-| google_fonts   | Inter typeface                          |
-| material_ui    | Material library used by this project   |
+| google_fonts   | Inter (English) and Noto Sans Devanagari (Hindi) |
+| material_ui    | Material library used by this project; also provides the localization delegates |
+| shared_preferences | Saves the chosen language on device and in the browser |
 | bloc_test (dev)| BLoC unit tests                         |
 
 ## Running

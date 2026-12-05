@@ -1,6 +1,7 @@
 import 'package:emi_cal/core/theme/app_colors.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_preset.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:emi_cal/core/localization/app_strings.dart';
 
 class LoanTypeTabs extends StatelessWidget {
   const LoanTypeTabs({
@@ -19,9 +20,9 @@ class LoanTypeTabs extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Loan Type Quick Tabs',
-          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+        Text(
+          context.strings.t('card.loan_type_tabs'),
+          style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 4),
         Container(
@@ -35,7 +36,7 @@ class LoanTypeTabs extends StatelessWidget {
               for (final preset in presets)
                 Expanded(
                   child: _PresetTab(
-                    label: preset.label,
+                    label: context.strings.t(preset.labelKey),
                     isSelected: preset == selected,
                     onTap: () => onSelected(preset),
                   ),
@@ -80,7 +81,7 @@ class _PresetTab extends StatelessWidget {
             child: Text(
               label,
               style: TextStyle(
-                fontSize: 10,
+                fontSize: 11,
                 color: isSelected ? AppColors.card : AppColors.muted,
               ),
             ),

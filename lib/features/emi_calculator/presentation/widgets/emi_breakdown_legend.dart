@@ -2,6 +2,7 @@ import 'package:emi_cal/core/formatting/number_formatting.dart';
 import 'package:emi_cal/core/theme/app_colors.dart';
 import 'package:emi_cal/features/emi_calculator/domain/emi_breakdown.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:emi_cal/core/localization/app_strings.dart';
 
 class EmiBreakdownLegend extends StatelessWidget {
   const EmiBreakdownLegend({super.key, required this.breakdown});
@@ -10,19 +11,20 @@ class EmiBreakdownLegend extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = context.strings;
     return ConstrainedBox(
       constraints: const BoxConstraints(minWidth: 124, maxWidth: 220),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           _LegendItem(
-            label: 'Principal',
+            label: strings.t('summary.legend_principal'),
             amount: breakdown.principal,
             percent: breakdown.principalShare,
             color: AppColors.navy,
           ),
           _LegendItem(
-            label: 'Interest Payable',
+            label: strings.t('summary.legend_interest'),
             amount: breakdown.totalInterest,
             percent: breakdown.interestShare,
             color: AppColors.interest,

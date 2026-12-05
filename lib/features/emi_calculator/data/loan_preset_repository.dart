@@ -7,25 +7,25 @@ class LoanPresetRepository {
 
   List<LoanPreset> loadPresets() => const [
     LoanPreset(
-      label: 'Home Loan',
+      labelKey: 'presets.home',
       principal: 2500000,
       annualRatePercent: 8.5,
       tenureYears: 20,
     ),
     LoanPreset(
-      label: 'Personal Loan',
+      labelKey: 'presets.personal',
       principal: 500000,
       annualRatePercent: 12,
       tenureYears: 5,
     ),
     LoanPreset(
-      label: 'Car Loan',
+      labelKey: 'presets.car',
       principal: 800000,
       annualRatePercent: 9.5,
       tenureYears: 5,
     ),
     LoanPreset(
-      label: 'Custom Loan',
+      labelKey: 'presets.custom',
       principal: 1000000,
       annualRatePercent: 9,
       tenureYears: 5,

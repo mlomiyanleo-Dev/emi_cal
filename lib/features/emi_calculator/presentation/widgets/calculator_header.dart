@@ -1,6 +1,8 @@
+import 'package:emi_cal/core/localization/app_strings.dart';
 import 'package:emi_cal/core/theme/app_colors.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/info_panel.dart';
 import 'package:emi_cal/features/emi_calculator/presentation/widgets/app_logo.dart';
+import 'package:emi_cal/features/emi_calculator/presentation/widgets/language_selector.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CalculatorHeader extends StatelessWidget {
@@ -37,12 +39,13 @@ class CalculatorHeader extends StatelessWidget {
                       (panel) => panel != InfoPanel.consultExpert,
                     ))
                       _NavButton(
-                        label: panel.title,
+                        label: context.strings.t(panel.titleKey),
                         onPressed: () => onPanelSelected(panel),
                       ),
                     _ConsultButton(
                       onPressed: () => onPanelSelected(InfoPanel.consultExpert),
                     ),
+                    const LanguageSelector(),
                   ],
                 ),
               ],
@@ -59,7 +62,8 @@ class _Brand extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    final strings = context.strings;
+    return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         AppLogo(),
@@ -70,12 +74,15 @@ class _Brand extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'EMI Calculator',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                strings.t('brand.title'),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
               Text(
-                'Plan your loan with confidence',
-                style: TextStyle(fontSize: 9, color: AppColors.muted),
+                strings.t('brand.subtitle'),
+                style: const TextStyle(fontSize: 10, color: AppColors.muted),
               ),
             ],
           ),
@@ -90,10 +97,10 @@ class _CurrentPageLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
       child: Text(
-        'EMI Calculator',
+        context.strings.t('nav.emi_calculator'),
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
@@ -142,7 +149,7 @@ class _ConsultButton extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       ),
       onPressed: onPressed,
-      child: Text(InfoPanel.consultExpert.title),
+      child: Text(context.strings.t(InfoPanel.consultExpert.titleKey)),
     );
   }
 }

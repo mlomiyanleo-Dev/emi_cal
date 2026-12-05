@@ -1,25 +1,24 @@
+/// Informational panels opened from the header and footer. Each holds the
+/// translation keys for its title and, when it has static content, its body.
 enum InfoPanel {
   howEmiWorks(
-    'How EMI Works',
-    'An equated monthly instalment combines principal and interest into one payment. '
-        'At 0% interest, divide the loan amount by the number of months.',
+    titleKey: 'info.how_emi_works.title',
+    bodyKey: 'info.how_emi_works.body',
   ),
-  amortization('Amortization', null),
+  amortization(titleKey: 'info.amortization.title', bodyKey: null),
   creditAssistance(
-    'Credit Assistance',
-    'Compare the estimated monthly payment, total interest, and lender fees before choosing a loan. '
-        'This calculator does not assess credit eligibility.',
+    titleKey: 'info.credit_assistance.title',
+    bodyKey: 'info.credit_assistance.body',
   ),
   consultExpert(
-    'Consult an Expert',
-    'Expert booking is not available in this calculator. '
-        'Save your loan amount, estimated EMI, and repayment term to discuss with an adviser.',
+    titleKey: 'info.consult_expert.title',
+    bodyKey: 'info.consult_expert.body',
   );
 
-  const InfoPanel(this.title, this.body);
+  const InfoPanel({required this.titleKey, required this.bodyKey});
 
-  final String title;
+  final String titleKey;
 
   /// Null for panels whose content is computed from the current result.
-  final String? body;
+  final String? bodyKey;
 }

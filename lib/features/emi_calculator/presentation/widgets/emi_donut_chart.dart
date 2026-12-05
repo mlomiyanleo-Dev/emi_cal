@@ -4,6 +4,7 @@ import 'package:emi_cal/core/formatting/number_formatting.dart';
 import 'package:emi_cal/core/theme/app_colors.dart';
 import 'package:emi_cal/features/emi_calculator/domain/emi_breakdown.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:emi_cal/core/localization/app_strings.dart';
 
 /// Donut showing the principal share of the total payment. The principal arc
 /// animates to its new share whenever the breakdown changes.
@@ -17,9 +18,10 @@ class EmiDonutChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label:
-          'Principal ${breakdown.principalShare.toStringAsFixed(1)} percent, '
-          'interest ${breakdown.interestShare.toStringAsFixed(1)} percent',
+      label: context.strings.t('summary.chart_semantics', {
+        'principal': breakdown.principalShare.toStringAsFixed(1),
+        'interest': breakdown.interestShare.toStringAsFixed(1),
+      }),
       child: SizedBox.square(
         dimension: _size,
         child: Stack(
@@ -39,9 +41,12 @@ class EmiDonutChart extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Text(
-                    'Total Payment',
-                    style: TextStyle(fontSize: 9, color: AppColors.muted),
+                  Text(
+                    context.strings.t('summary.total_payment_centre'),
+                    style: const TextStyle(
+                      fontSize: 10,
+                      color: AppColors.muted,
+                    ),
                   ),
                   FittedBox(
                     fit: BoxFit.scaleDown,

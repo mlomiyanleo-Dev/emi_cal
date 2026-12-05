@@ -1,0 +1,129 @@
+{
+  "app": {
+    "title": "Loan EMI Calculator"
+  },
+  "brand": {
+    "title": "EMI Calculator",
+    "subtitle": "Plan your loan with confidence",
+    "language": "Language"
+  },
+  "nav": {
+    "emi_calculator": "EMI Calculator"
+  },
+  "page": {
+    "breadcrumb": "FINANCIAL TOOLS  ›  LOAN EMI CALCULATOR",
+    "title": "Loan EMI Calculator",
+    "subtitle": "Calculate your monthly EMI, total interest, and complete repayment breakdown in seconds."
+  },
+  "presets": {
+    "home": "Home Loan",
+    "personal": "Personal Loan",
+    "car": "Car Loan",
+    "custom": "Custom Loan"
+  },
+  "card": {
+    "title": "Loan Details",
+    "subtitle": "Customize your loan terms",
+    "loan_type_tabs": "Loan Type Quick Tabs"
+  },
+  "fields": {
+    "amount": {
+      "label": "Loan Amount (₹)",
+      "placeholder": "e.g. 10,00,000",
+      "range_hint": "Min ₹50,000 - Max ₹10 Cr",
+      "mark_5l": "5L",
+      "mark_20l": "20L",
+      "mark_50l": "50L",
+      "mark_1cr": "1Cr"
+    },
+    "rate": {
+      "label": "Annual Interest Rate (%)",
+      "placeholder": "e.g. 9",
+      "range_hint": "Current market average: 8.5% - 11.5%"
+    },
+    "tenure": {
+      "years_label": "Loan Tenure (years)",
+      "months_label": "Loan Tenure (months)",
+      "placeholder": "e.g. 5",
+      "mark_max_years": "30 years",
+      "mark_max_months": "360 months"
+    },
+    "slider_semantics": "{label} slider"
+  },
+  "units": {
+    "years": "Years",
+    "months": "Months"
+  },
+  "actions": {
+    "calculate": "Calculate EMI",
+    "reset": "Reset",
+    "close": "Close"
+  },
+  "validation": {
+    "amount_required": "Enter a loan amount",
+    "amount_not_positive": "Loan amount must be greater than 0",
+    "amount_too_large": "Loan amount cannot exceed {limit}",
+    "rate_required": "Enter an interest rate",
+    "rate_negative": "Interest rate cannot be negative",
+    "rate_too_high": "Interest rate cannot exceed {limit}%",
+    "tenure_required": "Enter a loan tenure",
+    "tenure_not_positive": "Loan tenure must be greater than 0",
+    "tenure_too_long_years": "Loan tenure cannot exceed {years} years",
+    "tenure_too_long_months": "Loan tenure cannot exceed {months} months",
+    "tenure_not_whole_months": "Tenure must be a whole number of months",
+    "invalid_number": "Enter a valid number"
+  },
+  "calculation": {
+    "values_too_large": "These values are too large to calculate."
+  },
+  "summary": {
+    "placeholder_title": "Your repayment summary",
+    "placeholder_body": "Enter the loan amount, interest rate and tenure, then select Calculate EMI to see your monthly EMI, total interest and repayment breakdown.",
+    "title": "Repayment Summary",
+    "based_on_rate": "Calculated based on {rate}% p.a.",
+    "total_principal": "Total Principal Payable",
+    "total_interest": "Total Interest Payable",
+    "chart_title": "Payment Breakdown Chart",
+    "monthly_emi_label": "MONTHLY EMI",
+    "monthly_emi_caption": "Estimated instalment per month",
+    "total_payment_row": "Total Payment (Principal + Interest)",
+    "total_payment_centre": "Total Payment",
+    "legend_principal": "Principal",
+    "legend_interest": "Interest Payable",
+    "chart_semantics": "Principal {principal} percent, interest {interest} percent"
+  },
+  "amortization": {
+    "month": "Month",
+    "principal": "Principal",
+    "interest": "Interest",
+    "balance": "Balance",
+    "truncated": "Showing the first {months} months.",
+    "placeholder": "Calculate your EMI to see the monthly repayment schedule."
+  },
+  "info": {
+    "how_emi_works": {
+      "title": "How EMI Works",
+      "body": "An equated monthly instalment combines principal and interest into one payment. At 0% interest, divide the loan amount by the number of months."
+    },
+    "amortization": {
+      "title": "Amortization"
+    },
+    "credit_assistance": {
+      "title": "Credit Assistance",
+      "body": "Compare the estimated monthly payment, total interest, and lender fees before choosing a loan. This calculator does not assess credit eligibility."
+    },
+    "consult_expert": {
+      "title": "Consult an Expert",
+      "body": "Expert booking is not available in this calculator. Save your loan amount, estimated EMI, and repayment term to discuss with an adviser."
+    }
+  },
+  "footer": {
+    "rights": "© {year} All rights reserved."
+  },
+  "disclaimer": {
+    "text": "Please note: EMI is an estimate. Actual amounts may vary based on lender terms, fees and charges."
+  },
+  "semantics": {
+    "app_logo": "App logo"
+  }
+}
