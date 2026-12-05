@@ -66,4 +66,41 @@ void main() {
       expect(rows.last.closingBalance, greaterThan(0));
     });
   });
+
+  group('buildAmortizationSchedule edge cases', () {
+    test('one-month schedule repays the whole principal in the single row', () {
+      final breakdown = const EmiCalculator().calculate(
+        const LoanRequest(
+          principal: 50000,
+          annualRatePercent: 9,
+          tenureMonths: 1,
+        ),
+      );
+      final rows = buildAmortizationSchedule(breakdown, limit: 360);
+
+      expect(rows, hasLength(1));
+      expect(rows.single.principalPaid, closeTo(50000, 0.01));
+      expect(rows.single.closingBalance, 0);
+    });
+
+    test('no row ever has a negative balance', () {
+      final breakdown = _breakdown(rate: 100, months: 600);
+      final rows = buildAmortizationSchedule(breakdown, limit: 600);
+
+      expect(rows.every((row) => row.closingBalance >= 0), isTrue);
+      expect(rows.every((row) => row.principalPaid >= 0), isTrue);
+    });
+
+    test('schedule totals reconcile with the calculated breakdown', () {
+      final breakdown = _breakdown(rate: 12, months: 240);
+      final rows = buildAmortizationSchedule(breakdown, limit: 360);
+      final interest = rows.fold<double>(
+        0,
+        (sum, row) => sum + row.interestPaid,
+      );
+
+      expect(rows, hasLength(240));
+      expect(interest, closeTo(breakdown.totalInterest, 0.01));
+    });
+  });
 }

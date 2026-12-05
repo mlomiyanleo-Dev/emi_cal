@@ -1,4 +1,6 @@
+import 'package:emi_cal/core/formatting/number_formatting.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_field.dart';
+import 'package:emi_cal/features/emi_calculator/domain/loan_limits.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_form_input.dart';
 import 'package:emi_cal/features/emi_calculator/domain/loan_request.dart';
 
@@ -55,6 +57,9 @@ class LoanInputValidator {
     final amount = input.amount;
     if (amount == null) return 'Enter a valid number';
     if (amount <= 0) return 'Loan amount must be greater than 0';
+    if (amount > LoanLimits.maxPrincipal) {
+      return 'Loan amount cannot exceed ${formatRupees(LoanLimits.maxPrincipal)}';
+    }
     return null;
   }
 
@@ -63,6 +68,9 @@ class LoanInputValidator {
     final rate = input.interestRate;
     if (rate == null) return 'Enter a valid number';
     if (rate < 0) return 'Interest rate cannot be negative';
+    if (rate > LoanLimits.maxAnnualRatePercent) {
+      return 'Interest rate cannot exceed ${LoanLimits.maxAnnualRatePercent.toStringAsFixed(0)}%';
+    }
     return null;
   }
 
@@ -72,6 +80,13 @@ class LoanInputValidator {
     if (years == null) return 'Enter a valid number';
     if (years <= 0) return 'Loan tenure must be greater than 0';
     final months = input.tenureUnit.toMonths(years);
+    // Written as a negated comparison so that NaN and infinity are rejected too.
+    if (!(months <= LoanLimits.maxTenureMonths + _monthTolerance)) {
+      return switch (input.tenureUnit) {
+        TenureUnit.years => 'Loan tenure cannot exceed 50 years',
+        TenureUnit.months => 'Loan tenure cannot exceed 600 months',
+      };
+    }
     if ((months - months.roundToDouble()).abs() > _monthTolerance) {
       return 'Tenure must be a whole number of months';
     }

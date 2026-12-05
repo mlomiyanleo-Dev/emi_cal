@@ -52,4 +52,15 @@ void main() {
       expect(formatInputNumber(1.0833333333), '1.083333');
     });
   });
+
+  group('formatRupees at supported limits', () {
+    test('formats the maximum supported amount with Indian grouping', () {
+      expect(formatRupees(1e12), '₹10,00,00,00,00,000');
+    });
+
+    test('formats amounts below one rupee without a negative sign', () {
+      expect(formatRupees(0.4), '₹0');
+      expect(formatRupees(0.5, fractionDigits: 2), '₹0.50');
+    });
+  });
 }

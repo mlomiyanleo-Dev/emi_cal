@@ -144,7 +144,7 @@ void main() {
     );
 
     blocTest<EmiBloc, EmiState>(
-      'reports a calculation error when the EMI cannot be represented',
+      'rejects a tenure beyond the supported limit without throwing',
       build: EmiBloc.new,
       act: (bloc) {
         bloc
@@ -156,10 +156,41 @@ void main() {
       },
       verify: (bloc) {
         expect(bloc.state.breakdown, isNull);
+        expect(bloc.state.calculationError, isNull);
         expect(
-          bloc.state.calculationError,
-          'These values are too large to calculate.',
+          bloc.state.fieldErrors[LoanField.tenure],
+          'Loan tenure cannot exceed 600 months',
         );
+      },
+    );
+
+    blocTest<EmiBloc, EmiState>(
+      'repeated calculate presses produce the same result',
+      build: EmiBloc.new,
+      act: (bloc) {
+        fillPersonalLoan(bloc);
+        bloc
+          ..add(const CalculateEmiRequested())
+          ..add(const CalculateEmiRequested())
+          ..add(const CalculateEmiRequested());
+      },
+      verify: (bloc) {
+        expect(bloc.state.breakdown?.monthlyEmi, closeTo(20758.36, 0.01));
+        expect(bloc.state.fieldErrors, isEmpty);
+      },
+    );
+
+    blocTest<EmiBloc, EmiState>(
+      'converts the tenure value when the unit changes',
+      build: EmiBloc.new,
+      act: (bloc) {
+        bloc
+          ..add(const LoanFieldChanged(LoanField.tenure, '1.1'))
+          ..add(const TenureUnitChanged(TenureUnit.months));
+      },
+      verify: (bloc) {
+        expect(bloc.state.input.tenureText, '13.2');
+        expect(bloc.state.input.tenureUnit, TenureUnit.months);
       },
     );
 

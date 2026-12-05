@@ -65,6 +65,16 @@ test/
         └── widgets/              # input formatter and responsive widget tests
 ```
 
+## Input limits
+
+Inputs are validated before calculation. Values above these limits are rejected with a field message, so every displayed amount stays within the range that can be calculated and formatted exactly:
+
+| Field | Limit |
+|---|---|
+| Loan amount | ₹10,00,00,00,00,000 (one lakh crore) |
+| Annual interest rate | 100% |
+| Loan tenure | 50 years (600 months) |
+
 ## Responsive layout
 
 | Layout  | Width     | Behaviour                                         |

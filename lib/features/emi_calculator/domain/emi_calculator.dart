@@ -38,6 +38,11 @@ class EmiCalculator {
     }
 
     final totalPayment = monthlyRate == 0 ? request.principal : emi * months;
+    if (!totalPayment.isFinite) {
+      throw const LoanCalculationException(
+        'These values are too large to calculate.',
+      );
+    }
     return EmiBreakdown(
       principal: request.principal,
       annualRatePercent: request.annualRatePercent,

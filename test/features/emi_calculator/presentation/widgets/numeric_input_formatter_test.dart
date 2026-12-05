@@ -37,6 +37,8 @@ void main() {
       const old = TextEditingValue(text: '12');
 
       expect(amountFormatter.formatEditUpdate(old, _typed('12a')), old);
+      expect(amountFormatter.formatEditUpdate(old, _typed('-5')), old);
+      expect(plainFormatter.formatEditUpdate(old, _typed('12,5')), old);
       expect(plainFormatter.formatEditUpdate(old, _typed('1.2.3')), old);
     });
 

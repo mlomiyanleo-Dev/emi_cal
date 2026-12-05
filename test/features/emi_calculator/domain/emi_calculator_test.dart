@@ -121,4 +121,88 @@ void main() {
       },
     );
   });
+
+  group('EmiCalculator edge cases', () {
+    const rates = [0.0, 0.01, 9.0, 100.0];
+    const tenures = [1, 12, 600];
+
+    for (final rate in rates) {
+      for (final months in tenures) {
+        test(
+          'rate $rate% over $months months reconciles principal, interest and total',
+          () {
+            const principal = 1000000.0;
+            final result = const EmiCalculator().calculate(
+              LoanRequest(
+                principal: principal,
+                annualRatePercent: rate,
+                tenureMonths: months,
+              ),
+            );
+
+            expect(result.monthlyEmi.isFinite, isTrue);
+            expect(result.totalInterest, greaterThanOrEqualTo(0));
+            expect(
+              result.totalPayment,
+              closeTo(principal + result.totalInterest, 0.000001),
+            );
+            expect(
+              result.totalPayment,
+              closeTo(result.monthlyEmi * months, 0.01),
+            );
+            expect(
+              result.principalShare + result.interestShare,
+              closeTo(100, 1e-9),
+            );
+          },
+        );
+      }
+    }
+
+    test(
+      'one-month loan at zero interest repays the principal in one instalment',
+      () {
+        final result = const EmiCalculator().calculate(
+          const LoanRequest(
+            principal: 50000,
+            annualRatePercent: 0,
+            tenureMonths: 1,
+          ),
+        );
+
+        expect(result.monthlyEmi, 50000);
+        expect(result.totalInterest, 0);
+      },
+    );
+
+    test('maximum supported amount and tenure stay finite', () {
+      final result = const EmiCalculator().calculate(
+        const LoanRequest(
+          principal: 1e12,
+          annualRatePercent: 100,
+          tenureMonths: 600,
+        ),
+      );
+
+      expect(result.monthlyEmi.isFinite, isTrue);
+      expect(result.totalPayment.isFinite, isTrue);
+      expect(result.totalInterest, greaterThan(0));
+    });
+
+    test(
+      'a total repayment that overflows is rejected instead of returned',
+      () {
+        expect(
+          () => const EmiCalculator().calculate(
+            const LoanRequest(
+              principal: 1e308,
+              annualRatePercent: 100,
+              tenureMonths: 600,
+            ),
+          ),
+          throwsA(isA<LoanCalculationException>()),
+        );
+      },
+    );
+  });
 }

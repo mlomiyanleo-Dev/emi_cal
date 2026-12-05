@@ -97,4 +97,192 @@ void main() {
       expect(validation.request?.tenureMonths, 60);
     });
   });
+
+  group('LoanInputValidator limits and edge cases', () {
+    final cases =
+        <({String name, LoanFormInput input, LoanField field, String? error})>[
+          (
+            name: 'amount exactly at the limit',
+            input: LoanFormInput(
+              amountText: '10,00,00,00,00,000',
+              interestRateText: '9',
+              tenureText: '5',
+            ),
+            field: LoanField.amount,
+            error: null,
+          ),
+          (
+            name: 'amount above the limit',
+            input: LoanFormInput(
+              amountText: '10,00,00,00,00,001',
+              interestRateText: '9',
+              tenureText: '5',
+            ),
+            field: LoanField.amount,
+            error: 'Loan amount cannot exceed ₹10,00,00,00,00,000',
+          ),
+          (
+            name: 'amount with trailing decimals',
+            input: LoanFormInput(
+              amountText: '50000.50',
+              interestRateText: '9',
+              tenureText: '5',
+            ),
+            field: LoanField.amount,
+            error: null,
+          ),
+          (
+            name: 'amount of only a decimal point',
+            input: LoanFormInput(
+              amountText: '.',
+              interestRateText: '9',
+              tenureText: '5',
+            ),
+            field: LoanField.amount,
+            error: 'Enter a valid number',
+          ),
+          (
+            name: 'amount with a decimal and no digits before it',
+            input: LoanFormInput(
+              amountText: '.5',
+              interestRateText: '9',
+              tenureText: '5',
+            ),
+            field: LoanField.amount,
+            error: null,
+          ),
+          (
+            name: 'rate exactly at the limit',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '100',
+              tenureText: '5',
+            ),
+            field: LoanField.interestRate,
+            error: null,
+          ),
+          (
+            name: 'rate above the limit',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '100.1',
+              tenureText: '5',
+            ),
+            field: LoanField.interestRate,
+            error: 'Interest rate cannot exceed 100%',
+          ),
+          (
+            name: 'zero rate is allowed',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '0',
+              tenureText: '5',
+            ),
+            field: LoanField.interestRate,
+            error: null,
+          ),
+          (
+            name: 'rate with two decimal points',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '9.5.5',
+              tenureText: '5',
+            ),
+            field: LoanField.interestRate,
+            error: 'Enter a valid number',
+          ),
+          (
+            name: 'years at the limit',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '9',
+              tenureText: '50',
+            ),
+            field: LoanField.tenure,
+            error: null,
+          ),
+          (
+            name: 'years above the limit',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '9',
+              tenureText: '50.1',
+            ),
+            field: LoanField.tenure,
+            error: 'Loan tenure cannot exceed 50 years',
+          ),
+          (
+            name: 'months at the limit',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '9',
+              tenureText: '600',
+              tenureUnit: TenureUnit.months,
+            ),
+            field: LoanField.tenure,
+            error: null,
+          ),
+          (
+            name: 'months above the limit',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '9',
+              tenureText: '601',
+              tenureUnit: TenureUnit.months,
+            ),
+            field: LoanField.tenure,
+            error: 'Loan tenure cannot exceed 600 months',
+          ),
+          (
+            name: 'tenure that overflows when converted to months',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '9',
+              tenureText: '17976931348623157${'0' * 291}',
+            ),
+            field: LoanField.tenure,
+            error: 'Loan tenure cannot exceed 50 years',
+          ),
+          (
+            name: 'tenure of a single month',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '9',
+              tenureText: '1',
+              tenureUnit: TenureUnit.months,
+            ),
+            field: LoanField.tenure,
+            error: null,
+          ),
+          (
+            name: 'tenure with a leading decimal point',
+            input: LoanFormInput(
+              amountText: '100000',
+              interestRateText: '9',
+              tenureText: '.5',
+            ),
+            field: LoanField.tenure,
+            error: null,
+          ),
+        ];
+
+    for (final testCase in cases) {
+      test(testCase.name, () {
+        expect(
+          const LoanInputValidator().errorFor(testCase.field, testCase.input),
+          testCase.error,
+        );
+      });
+    }
+
+    test('an overflowing tenure is reported as a field error, not thrown', () {
+      final input = LoanFormInput(
+        amountText: '100000',
+        interestRateText: '9',
+        tenureText: '17976931348623157${'0' * 291}',
+      );
+      expect(() => const LoanInputValidator().validate(input), returnsNormally);
+      expect(const LoanInputValidator().validate(input).request, isNull);
+    });
+  });
 }
