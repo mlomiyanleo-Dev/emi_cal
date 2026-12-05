@@ -116,6 +116,23 @@ Before a result exists, the form is capped at 512 px wide and centred.
 | shared_preferences | Saves the chosen language on device and in the browser |
 | bloc_test (dev)| BLoC unit tests                         |
 
+## Live demo
+
+**https://emi-calculator-demo-lo.web.app**
+
+The web build is hosted on Firebase Hosting. No sign-in is needed.
+
+## Web deployment
+
+The app is a Flutter web build served as a single-page app.
+
+```bash
+flutter build web --release        # output in build/web/
+firebase deploy --only hosting     # uses firebase.json and .firebaserc
+```
+
+`firebase.json` publishes `build/web` and rewrites every path to `index.html`, so deep links and browser refresh work. The project ID is in `.firebaserc`. Firebase credentials are not stored in the repository.
+
 ## Running
 
 Requirements: the Flutter SDK matching `environment.sdk` in `pubspec.yaml`.
